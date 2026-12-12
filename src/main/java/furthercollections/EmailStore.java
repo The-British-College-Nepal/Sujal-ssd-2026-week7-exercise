@@ -1,3 +1,4 @@
+
 package furthercollections;
 
 import java.util.Collections;
@@ -27,7 +28,10 @@ public class EmailStore {
      */
     public boolean addEmail(String email) {
         // TODO (Issue #1): Return false if email is null or blank; otherwise add to emailAddresses
-        return false;
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        return emailAddresses.add(email);
     }
 
     /**
@@ -38,7 +42,7 @@ public class EmailStore {
      */
     public boolean hasEmail(String email) {
         // TODO (Issue #1): Return whether emailAddresses contains the given email
-        return false;
+        return emailAddresses.contains(email);
     }
 
     /**
@@ -56,5 +60,8 @@ public class EmailStore {
     public void displayEmails() {
         System.out.println("\nStored email addresses :\n----------------------\n");
         // TODO (Issue #1): Iterate over emailAddresses and print each email
+        for (String email : emailAddresses) {
+            System.out.println(email);
+        }
     }
 }
